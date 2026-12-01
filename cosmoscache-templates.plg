@@ -1,0 +1,47 @@
+<?xml version="1.0" standalone="yes"?>
+<!--
+  Puts the two CosmosCache container templates where Unraid's "Add
+  Container" page finds them, under "[ Default templates ]".
+
+  Install it once on the Unraid web page: Plugins, Install Plugin, paste
+  https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg
+  and press Install. Plugins, Check for Updates fetches newer templates.
+
+  What it does, and nothing else: it downloads the two template files from
+  this same public repository into
+  /boot/config/plugins/dockerMan/templates/cosmoscache/ on the flash drive,
+  and checks each against the SHA-256 written below (a file that does not
+  match is refused). It runs no program when it is installed. Removing the
+  plugin deletes the two files (the only command in this file, "rm -f" on
+  exactly those two). A container already made from a template is not
+  touched by any of it: Unraid keeps what you filled in as my-<name>.xml in
+  another folder (templates-user).
+
+  This file and the two templates are made in the CosmosCache repository
+  (deploy/unraid/), where test/tooling/template-repo.test.js keeps the
+  checksums below equal to the templates. After a template changes, raise
+  "version" and copy all the files of deploy/unraid/ to the template
+  repository together.
+-->
+<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.01" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+
+<CHANGES>
+### 2026.12.01
+- The two templates: cosmoscache-db (the database, made first; it also holds the web port) and cosmoscache (the app, which joins the database container's network).
+</CHANGES>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml">
+<URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-db.xml</URL>
+<SHA256>a54357a3a43884bbcb9650589f253f480bbcae8b56dc46c8f5d511bb3c7c31e6</SHA256>
+</FILE>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache.xml">
+<URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache.xml</URL>
+<SHA256>3cecdadb09f90407c3a503b9d3436e89820ded77a78c23cacc127d4ccd22bf39</SHA256>
+</FILE>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml" Run="/bin/rm -f" Method="remove"/>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache.xml" Run="/bin/rm -f" Method="remove"/>
+
+</PLUGIN>
