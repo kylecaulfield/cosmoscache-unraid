@@ -5,9 +5,12 @@ puts them where Unraid's **Add Container** page finds them. No code of the
 app, no image, no password: the images themselves are private and are
 downloaded by the server from ghcr.io.
 
-- `cosmoscache-db.xml`: the database (PostgreSQL 18). Add it first. It also
-  holds the web port, because the app uses its network.
-- `cosmoscache.xml`: the web app. Network Type: Container, cosmoscache-db.
+- `cosmoscache-db.xml`: the database (PostgreSQL 18). Add it first.
+  Network Type: Custom : br0, with a fixed address of its own; it lets the
+  app in from the app's fixed address only ("App address (IP)").
+- `cosmoscache.xml`: the web app. Network Type: Custom : br0, with a fixed
+  address of its own; "Database address (IP)" is the database's. It
+  answers on port 3000 at its own address.
 - `cosmoscache-templates.plg`: copies the two files above into
   `/boot/config/plugins/dockerMan/templates/cosmoscache/`, after checking
   each against its SHA-256. It runs no program, except `rm -f` on those two
@@ -17,7 +20,8 @@ downloaded by the server from ghcr.io.
 
     https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg
 
-→ Install. Then Docker → Add Container → Template: under
+→ Install. Choose two free addresses on your home network first, outside
+the range your router hands out. Then Docker → Add Container → Template: under
 "[ Default templates ]", **cosmoscache-db**, and after it **cosmoscache**.
 Plugins → Check for Updates brings newer templates.
 
