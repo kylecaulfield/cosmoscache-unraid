@@ -11,7 +11,7 @@
 -->
 <Container version="2">
   <Name>cosmoscache</Name>
-  <Repository>ghcr.io/kylecaulfield/cosmoscache:PUT-THE-VERSION-TAG-HERE</Repository>
+  <Repository>ghcr.io/kylecaulfield/cosmoscache:latest</Repository>
   <Registry>https://github.com/kylecaulfield/cosmoscache/pkgs/container/cosmoscache</Registry>
   <Network>br0</Network>
   <MyIP/>
@@ -19,7 +19,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/kylecaulfield/cosmoscache/issues</Support>
   <Project>https://github.com/kylecaulfield/cosmoscache</Project>
-  <Overview>CosmosCache: plan the night, send the plan to the scope, log what was captured. This is the web app. Make the cosmoscache-db container first (the template beside this one). Like it, this container sits on your home network (Network Type: Custom : br0) at a fixed address of its own: type one into Fixed IP address, outside the range your router hands out, and type the same address into the database container's field App address (IP). The database's own fixed address goes into Database address (IP) below. No port is mapped: on br0 the app answers at its own address on port 3000, which Nginx Proxy Manager forwards to (and which Tower itself reaches only with Host access to custom networks switched on: docs/deploy-tower.md, step 6). Each time it starts it first brings the database up to date (the tables and the built-in lists), then starts the web server, which never holds the owner's password. Put the exact version tag in the Repository field (for example sha-abc1234), never latest. The image is private: the server must be signed in to ghcr.io before it can be pulled (docs/deploy-tower.md, step 1).</Overview>
+  <Overview>CosmosCache: plan the night, send the plan to the scope, log what was captured. This is the web app. Make the cosmoscache-db container first (the template beside this one). Like it, this container sits on your home network (Network Type: Custom : br0) at a fixed address of its own: type one into Fixed IP address, outside the range your router hands out, and type the same address into the database container's field App address (IP). The database's own fixed address goes into Database address (IP) below. No port is mapped: on br0 the app answers at its own address on port 3000, which Nginx Proxy Manager forwards to (and which Tower itself reaches only with Host access to custom networks switched on: docs/deploy-tower.md, step 6). Each time it starts it first brings the database up to date (the tables and the built-in lists), then starts the web server, which never holds the owner's password. Repository comes as latest, the newest version: the app and the database container must always run the same version, so update cosmoscache-db first and this container straight after it (Docker tab, Check for Updates). To hold a version still, put its tag (for example sha-abc1234) in place of latest in both containers. The image is private: the server must be signed in to ghcr.io before it can be pulled (docs/deploy-tower.md, step 1).</Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>https://cosmoscache.com/</WebUI>
   <TemplateURL/>

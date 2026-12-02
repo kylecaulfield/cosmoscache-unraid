@@ -23,9 +23,12 @@
   "version" and copy all the files of deploy/unraid/ to the template
   repository together.
 -->
-<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.02" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.03" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
 
 <CHANGES>
+### 2026.12.03
+- Both templates now come with Repository set to latest, the newest version, so nothing has to be typed there. The two containers must always run the same version: update cosmoscache-db first and cosmoscache straight after it. A sha- tag in place of latest holds a version still.
+
 ### 2026.12.02
 - Both containers now sit on your home network (Network Type: Custom : br0), each at a fixed address you type in. New fields: App address (IP) in cosmoscache-db (the app's address, the only one the database lets the app in from) and Database address (IP) in cosmoscache (the database's address). The database's Web port field is gone: on br0 the app answers at its own address on port 3000.
 
@@ -35,12 +38,12 @@
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-db.xml</URL>
-<SHA256>550841355c53a2856084e93f7acbe8f4c4f7c0f266fbe547668ea65c3c25bdcf</SHA256>
+<SHA256>173f2ed2f3a789d8665e653e577965e7a49ddcc0946be8ea06aaef20f3309f6c</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache.xml</URL>
-<SHA256>0876bdee77798fe0d131c8bb1b09efe7c7dbce1607c71b6969a889f78f4e0779</SHA256>
+<SHA256>09bbbb779c5e6a170236b23eb3fd1c3aff3d22f6df167b1d5b3498fa50457050</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml" Run="/bin/rm -f" Method="remove"/>

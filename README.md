@@ -25,6 +25,13 @@ the range your router hands out. Then Docker → Add Container → Template: und
 "[ Default templates ]", **cosmoscache-db**, and after it **cosmoscache**.
 Plugins → Check for Updates brings newer templates.
 
+Both templates come with **Repository** set to `latest`, the newest
+version, so there is nothing to type there. The two containers must always
+run the same version: to update, Docker → Check for Updates, then update
+**cosmoscache-db** first and **cosmoscache** straight after it. To hold a
+version still, put its tag (for example `sha-abc1234`) in place of
+`latest` in both containers.
+
 The step-by-step guide is `docs/deploy-tower.md` in the CosmosCache
 repository. These files are made there, in `deploy/unraid/`, and copied
 here unchanged; do not edit them here.
