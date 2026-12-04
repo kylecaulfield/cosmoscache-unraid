@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  Unraid template for the CosmosCache PLATE SOLVER container.
+  docs/deploy-tower.md says how it reaches Unraid (the public template
+  repository https://github.com/kylecaulfield/cosmoscache-unraid, which
+  holds exactly the files of this folder) and what to fill in.
+  compose.yaml describes the same container for a developer's machine;
+  test/tooling/deploy-config.test.js fails when the two drift apart.
+-->
+<Container version="2">
+  <Name>cosmoscache-solver</Name>
+  <Repository>ghcr.io/kylecaulfield/cosmoscache-solver:latest</Repository>
+  <Registry>https://github.com/kylecaulfield/cosmoscache/pkgs/container/cosmoscache-solver</Registry>
+  <Network>br0</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/kylecaulfield/cosmoscache/issues</Support>
+  <Project>https://github.com/kylecaulfield/cosmoscache</Project>
+  <Overview>The plate solver for CosmosCache: it works out where in the sky a photo was taken, with astrometry.net's open-source solver, on this server, so that no photo has to be sent to astrometry.net. It answers the CosmosCache container only: its fixed address, which you type into App address (IP) below, with the secret both containers share. It sits on your home network (Network Type: Custom : br0) at a fixed address of its own: type one into Fixed IP address, outside the range your router hands out, and the same address into the CosmosCache container's field Plate solver address (IP). No port is mapped. The first time it starts it downloads its star files (about 2.5 GB) from the astrometry.net project into the Star files folder, which takes a while (a few minutes to an hour, with the speed of your connection); it starts solving as soon as the first file is downloaded and checked, with the files it has so far, and fetches the rest meanwhile (until the first one is there, plate solving says it is getting ready). Create this container after cosmoscache-db and before the CosmosCache container. Repository comes as latest, the newest version: the three containers must always run the same version, so update cosmoscache-db first, then this one, then the CosmosCache container (Docker tab, Check for Updates; docs/deploy-tower.md). To hold a version still, put its tag (for example sha-abc1234) in place of latest in all three containers. The image is private: the server must be signed in to ghcr.io before it can be pulled (docs/deploy-tower.md, step 1).</Overview>
+  <Category>Tools:</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon/>
+  <ExtraParams>--restart=unless-stopped --read-only --tmpfs /tmp:size=512m --cap-drop=ALL --security-opt=no-new-privileges --memory=1g --cpus=2 --pids-limit 64 --stop-timeout=10</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>The CosmosCache container's fixed address (for App address (IP) below), one more free address on your home network for this container, and about 2.5 GB on the appdata share for the star files (docs/deploy-tower.md, step 4b).</Requires>
+  <Config Name="Star files" Target="/stars" Default="/mnt/user/appdata/cosmoscache-solver" Mode="rw" Description="Where the solver keeps its star files: about 2.5 GB (1.3 GB with standard), downloaded and checked the first time the container starts, then only read. A folder on appdata (a cache pool) is right. Unraid makes it when you press Apply and gives it to nobody:users (99:100), the user this container runs as. A file that is not the one expected is moved to rejected/ inside it and fetched again." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/cosmoscache-solver</Config>
+  <Config Name="App address (IP)" Target="APP_ADDRESS" Default="" Mode="" Description="The fixed address of the CosmosCache container: exactly what you type into its own Fixed IP address (for example 192.168.1.50), the same as in the cosmoscache-db container's field of this name. The solver answers this one address only and refuses everybody else on your network. One address, never a network. Empty or anything else stops this container with a sentence in its log." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Plate solver secret" Target="SOLVER_SECRET" Default="" Mode="" Description="A password of at least 40 letters and digits (capitals, small letters and digits) from your password manager. Type the SAME one into the CosmosCache container's field Plate solver secret: every request of the app is signed with it, and anything not signed with it is refused." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Star files to use" Target="SOLVER_STARS" Default="small-fields" Mode="" Description="small-fields (about 2.5 GB in all, the default; empty means the same) also solves fields under half a degree. standard (about 1.3 GB) solves fields from about half a degree up, which is every Seestar, Dwarf and Vespera photo. A change downloads what is missing at the next start; the files of small-fields that standard does not use stay in the folder and are not read." Type="Variable" Display="advanced" Required="false" Mask="false">small-fields</Config>
+  <Config Name="Download star files" Target="SOLVER_DOWNLOAD" Default="on" Mode="" Description="on = the container downloads the star files it is missing from the astrometry.net project (data.astrometry.net and portal.nersc.gov), once, and checks each. off = it downloads nothing: copy the files into the Star files folder yourself (docs/deploy-tower.md says which); every file is still checked." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
+</Container>
