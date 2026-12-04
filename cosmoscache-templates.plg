@@ -23,9 +23,12 @@
   "version" and copy all the files of deploy/unraid/ to the template
   repository together.
 -->
-<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.04" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.04a" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
 
 <CHANGES>
+### 2026.12.04a
+- cosmoscache: Plate solves per account per day is now no limit when left empty (it was 50). Type a number there to put a limit back.
+
 ### 2026.12.04
 - cosmoscache-solver: Star files to use now comes as small-fields (about 2.5 GB), which also solves fields under half a degree. The solver starts solving as soon as its first star file is downloaded and checked, with the files it has, and fetches the rest meanwhile. A container made from the older template keeps what you typed (standard) until you change the field.
 - cosmoscache: the help of Plate solving and Plate solving key says that every account may now have its photos solved, unless you switch it off for that account.
@@ -55,7 +58,7 @@
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache.xml</URL>
-<SHA256>a5902de35886fd9998c134e20a15c9d51508486feda37c38f25158a13bd66cbe</SHA256>
+<SHA256>c2b2998e6958ed7248df9a89459f662741caabf4ea004f3ed6163fa6f1ea7fc8</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml" Run="/bin/rm -f" Method="remove"/>
