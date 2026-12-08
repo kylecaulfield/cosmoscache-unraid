@@ -8,13 +8,15 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/kylecaulfield/motovideomaker/issues</Support>
   <Project>https://github.com/kylecaulfield/motovideomaker</Project>
-  <Overview>Raw Insta360 X6 rides in, 4K 9:16 Instagram clips out. Copy a ride's .insv and LRV files into a new folder under Rides; once the folder has been still for 10 minutes and it is after RUN_AFTER (22:00), reelmaker finds the moments, cuts a clean and an AI clip of each, and a 30-60 s highlight cut, into Output/&lt;ride folder&gt;/.&#xD;&#xA;&#xD;&#xA;No web page: it works by itself. Settings are in Config/settings.txt (written on first start; paste your KEY into it). Progress: this container's log, and run.log and report.txt in each ride's output folder. Check the setup with: docker exec reelmaker python -m app check&#xD;&#xA;&#xD;&#xA;Needs the Intel graphics (/dev/dri) for Quick Sync and the bike detector.</Overview>
+  <Overview>Raw Insta360 X6 rides in, 4K 9:16 Instagram clips out. Copy a ride's .insv and LRV files into a new folder under Rides; once the folder has been still for 10 minutes and it is after RUN_AFTER (22:00), reelmaker finds the moments, cuts a clean and an AI clip of each, and a 30-60 s highlight cut, into Output/&lt;ride folder&gt;/.&#xD;&#xA;&#xD;&#xA;It works by itself. The WebUI is a read-only status page: what it is doing, every ride and its step, clip counts, what works (Quick Sync, OpenVINO, judge model, ComfyUI) and each ride's log and report. It has no login, so keep it on your home network. Fill in the LiteLLM key below; every other setting is in Config/settings.txt (written on first start). Check the setup with: docker exec reelmaker python -m app check&#xD;&#xA;&#xD;&#xA;Needs the Intel graphics (/dev/dri) for Quick Sync and the bike detector.</Overview>
   <Category>MediaApp:Video Productivity:</Category>
-  <WebUI/>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <Icon>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker.png</Icon>
   <ExtraParams>--device=/dev/dri</ExtraParams>
   <Config Name="Rides" Target="/rides" Default="/mnt/user/rides/" Mode="rw" Description="One folder per ride with its .insv and LRV files" Type="Path" Display="always" Required="true">/mnt/user/rides/</Config>
   <Config Name="Output" Target="/output" Default="/mnt/user/reels/" Mode="rw" Description="Finished clips, one folder per ride" Type="Path" Display="always" Required="true">/mnt/user/reels/</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/reelmaker/config/" Mode="rw" Description="settings.txt and workflow_api.json" Type="Path" Display="always" Required="true">/mnt/user/appdata/reelmaker/config/</Config>
+  <Config Name="Status page port" Target="8080" Default="8080" Mode="tcp" Description="The read-only status page (no login: home network only)" Type="Port" Display="always" Required="false">8080</Config>
+  <Config Name="LiteLLM key" Target="KEY" Default="" Mode="" Description="The key for the judge model on your LiteLLM server (starts with sk-), the same as KEY in wheelie_finder settings.txt. Wins over KEY in Config/settings.txt." Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Time zone" Target="TZ" Default="America/Chicago" Mode="" Description="RUN_AFTER uses local time" Type="Variable" Display="always" Required="true">America/Chicago</Config>
 </Container>
