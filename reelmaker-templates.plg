@@ -1,0 +1,42 @@
+<?xml version="1.0" standalone="yes"?>
+<!--
+  Puts the reelmaker container template where Unraid's "Add Container" page
+  finds it, under "[ Default templates ]".
+
+  Install it once on the Unraid web page: Plugins, Install Plugin, paste
+  https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker-templates.plg
+  and press Install. Plugins, Check for Updates fetches a newer template.
+
+  What it does, and nothing else: it downloads reelmaker.xml from the same
+  public repository into /boot/config/plugins/dockerMan/templates/reelmaker/
+  on the flash drive, and checks it against the SHA-256 written below (a file
+  that does not match is refused). It runs no program when it is installed.
+  Removing the plugin deletes that one file (the only command in this file,
+  "rm -f" on exactly that file). A container already made from the template
+  is not touched: Unraid keeps what you filled in as my-reelmaker.xml in
+  another folder (templates-user).
+
+  This file, the template and the icon are made in the reelmaker repository
+  (kylecaulfield/motovideomaker, unraid/), where tests/test_unraid_template.py
+  keeps the checksum below equal to the template. After the template changes,
+  raise "version" and copy to the template repository together:
+    unraid/my-reelmaker.xml         as  reelmaker.xml
+    unraid/reelmaker-templates.plg  as  reelmaker-templates.plg
+    unraid/reelmaker.png            as  reelmaker.png
+  It sits beside the CosmosCache plugin there and shares nothing with it.
+-->
+<PLUGIN name="reelmaker-templates" author="kylecaulfield" version="2026.12.07" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+
+<CHANGES>
+### 2026.12.07
+- The reelmaker template: raw Insta360 X6 rides in, 4K 9:16 clips out. Needs the Intel graphics (/dev/dri) and three folders: Rides, Output, Config. The image is private: Tower must be logged in to ghcr.io to download it.
+</CHANGES>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/reelmaker/reelmaker.xml">
+<URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker.xml</URL>
+<SHA256>5ffb6a045f8fd5326a91a75d0831e8557c31c252496c5844ba9f5490d733f3e9</SHA256>
+</FILE>
+
+<FILE Name="/boot/config/plugins/dockerMan/templates/reelmaker/reelmaker.xml" Run="/bin/rm -f" Method="remove"/>
+
+</PLUGIN>
