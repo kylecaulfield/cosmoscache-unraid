@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>reelmaker</Name>
+  <Repository>ghcr.io/kylecaulfield/motovideomaker:latest</Repository>
+  <Registry>https://github.com/kylecaulfield/motovideomaker/pkgs/container/motovideomaker</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/kylecaulfield/motovideomaker/issues</Support>
+  <Project>https://github.com/kylecaulfield/motovideomaker</Project>
+  <Overview>Raw Insta360 X6 rides in, 4K 9:16 Instagram clips out. Copy a ride's .insv and LRV files into a new folder under Rides; once the folder has been still for 10 minutes and it is after RUN_AFTER (22:00), reelmaker finds the moments, cuts a clean and an AI clip of each, and a 30-60 s highlight cut, into Output/&lt;ride folder&gt;/.&#xD;&#xA;&#xD;&#xA;No web page: it works by itself. Settings are in Config/settings.txt (written on first start; paste your KEY into it). Progress: this container's log, and run.log and report.txt in each ride's output folder. Check the setup with: docker exec reelmaker python -m app check&#xD;&#xA;&#xD;&#xA;Needs the Intel graphics (/dev/dri) for Quick Sync and the bike detector.</Overview>
+  <Category>MediaApp:Video Productivity:</Category>
+  <WebUI/>
+  <Icon>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker.png</Icon>
+  <ExtraParams>--device=/dev/dri</ExtraParams>
+  <Config Name="Rides" Target="/rides" Default="/mnt/user/rides/" Mode="rw" Description="One folder per ride with its .insv and LRV files" Type="Path" Display="always" Required="true">/mnt/user/rides/</Config>
+  <Config Name="Output" Target="/output" Default="/mnt/user/reels/" Mode="rw" Description="Finished clips, one folder per ride" Type="Path" Display="always" Required="true">/mnt/user/reels/</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/reelmaker/config/" Mode="rw" Description="settings.txt and workflow_api.json" Type="Path" Display="always" Required="true">/mnt/user/appdata/reelmaker/config/</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/Chicago" Mode="" Description="RUN_AFTER uses local time" Type="Variable" Display="always" Required="true">America/Chicago</Config>
+</Container>
