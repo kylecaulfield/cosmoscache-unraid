@@ -25,16 +25,20 @@
     unraid/reelmaker.png            as  reelmaker.png
   It sits beside the CosmosCache plugin there and shares nothing with it.
 -->
-<PLUGIN name="reelmaker-templates" author="kylecaulfield" version="2026.12.07" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+<PLUGIN name="reelmaker-templates" author="kylecaulfield" version="2026.12.07a" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
 
 <CHANGES>
+### 2026.12.07a
+- A status page: the container now has a WebUI (port 8080, read-only, no login) showing what it is doing, every ride and its step, clip counts and what works. New field Status page port.
+- New field LiteLLM key (hidden as you type): the key for the judge model, so it no longer has to be pasted into settings.txt. A container made from the older template keeps working; open its Edit page to add the two fields.
+
 ### 2026.12.07
 - The reelmaker template: raw Insta360 X6 rides in, 4K 9:16 clips out. Needs the Intel graphics (/dev/dri) and three folders: Rides, Output, Config. The image is private: Tower must be logged in to ghcr.io to download it.
 </CHANGES>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/reelmaker/reelmaker.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/reelmaker.xml</URL>
-<SHA256>5ffb6a045f8fd5326a91a75d0831e8557c31c252496c5844ba9f5490d733f3e9</SHA256>
+<SHA256>9ef73b742fb29464f3eb9fc7763be10b6be33a9fa0cae35e7a749538fd2804f2</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/reelmaker/reelmaker.xml" Run="/bin/rm -f" Method="remove"/>
