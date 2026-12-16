@@ -23,9 +23,12 @@
   "version" and copy all the files of deploy/unraid/ to the template
   repository together.
 -->
-<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.04a" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.15" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
 
 <CHANGES>
+### 2026.12.15
+- cosmoscache: two new fields. Open sign-up (true lets anybody create an account and lets search engines list the public pages; empty keeps sign-up by invitation, as before) and, under advanced, Most new accounts a day (how many accounts open sign-up may make in any 24 hours; empty = 50).
+
 ### 2026.12.04a
 - cosmoscache: Plate solves per account per day is now no limit when left empty (it was 50). Type a number there to put a limit back.
 
@@ -58,7 +61,7 @@
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache.xml</URL>
-<SHA256>c2b2998e6958ed7248df9a89459f662741caabf4ea004f3ed6163fa6f1ea7fc8</SHA256>
+<SHA256>f8086864c27b4b34ad2395ae80951ddb028a15edddcacfea7c1da8916d8ddf27</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml" Run="/bin/rm -f" Method="remove"/>
