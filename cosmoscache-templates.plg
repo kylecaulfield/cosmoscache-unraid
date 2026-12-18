@@ -23,9 +23,12 @@
   "version" and copy all the files of deploy/unraid/ to the template
   repository together.
 -->
-<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.15" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
+<PLUGIN name="cosmoscache-templates" author="kylecaulfield" version="2026.12.16" pluginURL="https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-templates.plg" support="https://github.com/kylecaulfield/cosmoscache-unraid">
 
 <CHANGES>
+### 2026.12.16
+- cosmoscache-db: the health check asks as the app login, so the database no longer writes "pg_hba.conf rejects connection" into its log every ten seconds. A container made from an older template keeps its old check until you change it in Extra Parameters (Advanced View): -U postgres -d postgres becomes -U cosmoscache_app -d cosmoscache.
+
 ### 2026.12.15
 - cosmoscache: two new fields. Open sign-up (true lets anybody create an account and lets search engines list the public pages; empty keeps sign-up by invitation, as before) and, under advanced, Most new accounts a day (how many accounts open sign-up may make in any 24 hours; empty = 50).
 
@@ -51,7 +54,7 @@
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-db.xml">
 <URL>https://raw.githubusercontent.com/kylecaulfield/cosmoscache-unraid/main/cosmoscache-db.xml</URL>
-<SHA256>5bbec966359d88792cd5c78049f90e38e94c658eec9a55791519b92881fb5f72</SHA256>
+<SHA256>c50a3f4728ad7f31ff1e849fb793deae04342fe5b90a58d25eccabdd404dbf1d</SHA256>
 </FILE>
 
 <FILE Name="/boot/config/plugins/dockerMan/templates/cosmoscache/cosmoscache-solver.xml">
